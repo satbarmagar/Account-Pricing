@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Up Password | eSafety Supplies</title>
+
+  <style>
+    :root {
+      --text: #111;
+      --muted: #666;
+      --line: #ddd;
+      --line-strong: #cfcfcf;
+      --brand: #f5d90a;
+      --brand-hover: #e7cd08;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      --radius-xl: 28px;
+      --max-width: 1400px;
+      --success: #1f7a3f;
+      --error: #a12622;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(245, 217, 10, 0.15), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(0, 0, 0, 0.08), transparent 40%),
+        linear-gradient(135deg, #ececec 0%, #f8f8f8 40%, #ededed 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: var(--max-width);
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 34px 34px 0 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-left {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)),
+        linear-gradient(135deg, #f7f7f7 0%, #ededed 100%);
+      min-height: 820px;
+    }
+
+    .panel-right {
+      position: relative;
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(245, 217, 10, 0.12), transparent 28%),
+        linear-gradient(145deg, #0a0a0a 0%, #151515 50%, #232323 100%);
+    }
+
+    .panel-right::before {
+      content: "";
+      position: absolute;
+      inset: auto -120px -120px auto;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(245, 217, 10, 0.32), transparent 65%);
+      pointer-events: none;
+    }
+
+    .panel-right::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.04) 0%, transparent 30%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03) 0 2px,
+          transparent 2px 18px
+        );
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .brandbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .logo-img {
+      display: block;
+      width: auto;
+      height: 42px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+    }
+
+    .support-link {
+      font-size: 0.95rem;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .support-link:hover {
+      color: var(--text);
+      border-color: currentColor;
+    }
+
+    .auth-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 48ch;
+    }
+
+    .form-card {
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .invite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(245, 217, 10, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(245, 217, 10, 0.2);
+      color: #222;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .invite-badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--brand);
+      flex: 0 0 auto;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input {
+      width: 100%;
+      height: 58px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: #999;
+      box-shadow: 0 0 0 4px rgba(245, 217, 10, 0.18);
+    }
+
+    .input.has-toggle {
+      padding-right: 62px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      padding: 4px 6px;
+      border: 0;
+      background: transparent;
+      color: #555;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .password-rules {
+      display: grid;
+      gap: 8px;
+      margin: 8px 0 22px;
+      padding: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      background: #fafafa;
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .rule-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #c9c9c9;
+      transition: background 0.2s ease, transform 0.2s ease;
+      flex: 0 0 auto;
+    }
+
+    .rule.valid {
+      color: var(--success);
+    }
+
+    .rule.valid .rule-dot {
+      background: var(--success);
+      transform: scale(1.05);
+    }
+
+    .btn {
+      width: 100%;
+      height: 58px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      border: 0;
+      background: var(--brand);
+      color: #111;
+
+    }
+
+    .btn-primary:hover {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    .helper {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .helper a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .status {
+      min-height: 1.3em;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--success);
+    }
+
+    .status.error {
+      color: var(--error);
+    }
+
+    .right-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .right-title {
+      margin: 0;
+      max-width: 9ch;
+      font-size: clamp(2.2rem, 4vw, 4.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+    }
+
+    .accent {
+      color: var(--brand);
+    }
+
+    .right-copy {
+      max-width: 42ch;
+      margin-top: 22px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .highlight-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .highlight {
+      position: relative;
+      min-height: 160px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease;
+    }
+
+    .highlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(245, 217, 10, 0.14),
+        rgba(245, 217, 10, 0.03) 35%,
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f5d90a, transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .highlight:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(245, 217, 10, 0.34);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.24),
+        0 0 0 1px rgba(245, 217, 10, 0.06);
+    }
+
+    .highlight:hover::before {
+      opacity: 1;
+    }
+
+    .highlight:hover::after {
+      transform: scaleX(1);
+    }
+
+    .highlight-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: rgba(245, 217, 10, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(245, 217, 10, 0.22);
+      position: relative;
+      z-index: 1;
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .highlight-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: #f5d90a;
+      fill: none;
+      stroke-width: 1.8;
+      transition: stroke 0.3s ease, transform 0.3s ease;
+    }
+
+    .highlight:hover .highlight-icon {
+      background: #f5d90a;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow:
+        0 10px 24px rgba(245, 217, 10, 0.28),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .highlight:hover .highlight-icon svg {
+      stroke: #111;
+      transform: scale(1.04);
+    }
+
+    .highlight b,
+    .highlight p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .highlight b {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    @media (min-width: 900px) {
+      .logo-img {
+        height: 48px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-left {
+        order: 2;
+        min-height: auto;
+      }
+
+      .panel-right {
+        display: none;
+        order: 1;
+      }
+
+      .right-title {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 14px;
+      }
+
+      .panel-left,
+      .panel-right {
+        padding: 24px;
+      }
+
+      .form-card {
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .title {
+        font-size: 2rem;
+      }
+
+      .brandbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlight {
+        min-height: auto;
+      }
+
+      .btn,
+      .input {
+        height: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <div class="panel-left">
+        <div class="auth-wrap">
+          <div class="brandbar">
+            <a href="/" aria-label="eSafety Supplies home">
+              <img
+                src="https://odoo247-esafety.odoo.com/web/image/website/1/logo/eSafety%20Supplies?unique=500ade7"
+                alt="eSafety Supplies Logo"
+                class="logo-img"
+              />
+            </a>
+            <a class="support-link" href="/pages/contact-us">Need help?</a>
+          </div>
+
+          <div class="eyebrow">Account Invitation</div>
+          <h1 class="title">Set up your password</h1>
+          <p class="subtitle">
+            You’ve been invited to create your eSafety Supplies account. Choose a secure password below to activate your account.
+          </p>
+
+          <div class="form-card">
+
+            <form id="setupPasswordForm" novalidate>
+              <div class="field">
+                <label for="email">Email address</label>
+                <div class="input-wrap">
+                  <input
+                    class="input"
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@company.com.au"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="password">Create password</label>
+                <div class="input-wrap">
+                  <input
+                    class="input has-toggle"
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Create a secure password"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    data-target="password"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="confirmPassword">Confirm password</label>
+                <div class="input-wrap">
+                  <input
+                    class="input has-toggle"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password"
+                    data-target="confirmPassword"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="password-rules" aria-label="Password requirements">
+                <div class="rule" id="ruleLength">
+                  <span class="rule-dot"></span>
+                  <span>At least 8 characters</span>
+                </div>
+                <div class="rule" id="ruleUpper">
+                  <span class="rule-dot"></span>
+                  <span>At least 1 uppercase letter</span>
+                </div>
+                <div class="rule" id="ruleNumber">
+                  <span class="rule-dot"></span>
+                  <span>At least 1 number</span>
+                </div>
+                <div class="rule" id="ruleMatch">
+                  <span class="rule-dot"></span>
+                  <span>Passwords match</span>
+                </div>
+              </div>
+
+              <button onclick="window.location.href='success.html';" class="btn btn-primary"  type="submit">
+                Activate account
+              </button>
+
+              <div class="status" id="formStatus" aria-live="polite"></div>
+
+              <p class="helper">
+                Already have an account? <a href="login.html">Log in</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-right">
+        <div class="right-top">
+          <h2 class="right-title">
+            Secure access,
+            <span class="accent">ready to go.</span>
+          </h2>
+
+          <p class="right-copy">
+            Set your password once and get access to your eSafety Supplies account.
+          </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("setupPasswordForm");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const statusEl = document.getElementById("formStatus");
+    const toggleButtons = document.querySelectorAll(".toggle-password");
+
+    const ruleLength = document.getElementById("ruleLength");
+    const ruleUpper = document.getElementById("ruleUpper");
+    const ruleNumber = document.getElementById("ruleNumber");
+    const ruleMatch = document.getElementById("ruleMatch");
+
+    function setRuleState(element, valid) {
+      element.classList.toggle("valid", valid);
+    }
+
+    function validatePasswordRules() {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      const hasLength = password.length >= 8;
+      const hasUpper = /[A-Z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const matches = password.length > 0 && password === confirmPassword;
+
+      setRuleState(ruleLength, hasLength);
+      setRuleState(ruleUpper, hasUpper);
+      setRuleState(ruleNumber, hasNumber);
+      setRuleState(ruleMatch, matches);
+
+      return hasLength && hasUpper && hasNumber && matches;
+    }
+
+    toggleButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const targetId = this.getAttribute("data-target");
+        const input = document.getElementById(targetId);
+        const isPassword = input.type === "password";
+
+        input.type = isPassword ? "text" : "password";
+        this.textContent = isPassword ? "Hide" : "Show";
+        this.setAttribute(
+          "aria-label",
+          isPassword ? "Hide password" : "Show password"
+        );
+      });
+    });
+
+    passwordInput.addEventListener("input", validatePasswordRules);
+    confirmPasswordInput.addEventListener("input", validatePasswordRules);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      statusEl.textContent = "";
+      statusEl.classList.remove("error");
+
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value.trim();
+      const confirmPassword = confirmPasswordInput.value.trim();
+
+      if (!email || !password || !confirmPassword) {
+        statusEl.textContent = "Please complete all fields.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        statusEl.textContent = "Please enter a valid email address.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      if (!validatePasswordRules()) {
+        statusEl.textContent = "Please meet all password requirements before continuing.";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      statusEl.textContent = "Password set successfully. Connect this form to your invite activation flow.";
+      console.log("Account activation attempt", { email });
+    });
+  </script>
+</body>
+</html>

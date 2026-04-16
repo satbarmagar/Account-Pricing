@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Details | eSafety Portal</title>
+  <!-- Paste shared CSS here -->
+</head>
+<body>
+  <main class="portal-page">
+    <div class="portal-shell">
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <img src="https://odoo247-esafety.odoo.com/web/image/website/1/logo/eSafety%20Supplies?unique=500ade7" alt="eSafety Supplies" />
+        </div>
+        <div class="sidebar-title">My Account</div>
+        <nav class="nav">
+          <a href="#" class="nav-item"><span class="nav-left"><span class="nav-icon">⌂</span><span>Home</span></span><span>›</span></a>
+          <a href="#" class="nav-item"><span class="nav-left"><span class="nav-icon">📦</span><span>Orders</span></span><span>›</span></a>
+          <a href="#" class="nav-item"><span class="nav-left"><span class="nav-icon">🏷</span><span>Quotes</span></span><span>›</span></a>
+          <a href="#" class="nav-item"><span class="nav-left"><span class="nav-icon">◴</span><span>Recently Viewed</span></span><span>›</span></a>
+          <a href="#" class="nav-item"><span class="nav-left"><span class="nav-icon">👤</span><span>My Details</span></span><span>›</span></a>
+          <a href="#" class="nav-item active"><span class="nav-left"><span class="nav-icon">▦</span><span>Company Details</span></span><span>›</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="logout-btn">Log Out</button>
+        </div>
+      </aside>
+
+      <section class="main">
+        <div class="page-hero">
+          <h1>Company Details</h1>
+          <p>Manage your business information, billing details, delivery addresses, and account settings.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-pad">
+              <h2 class="section-title">Business Information</h2>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label>Company Name</label>
+                  <input class="text-input" type="text" value="Tony Safety Group Pty Ltd" />
+                </div>
+
+                <div class="field">
+                  <label>ABN</label>
+                  <input class="text-input" type="text" value="12 345 678 901" />
+                </div>
+
+                <div class="field">
+                  <label>Primary Contact</label>
+                  <input class="text-input" type="text" value="Tony Smith" />
+                </div>
+
+                <div class="field">
+                  <label>Company Email</label>
+                  <input class="text-input" type="email" value="accounts@tonysafety.com.au" />
+                </div>
+
+                <div class="field">
+                  <label>Phone Number</label>
+                  <input class="text-input" type="text" value="1300 000 000" />
+                </div>
+
+                <div class="field">
+                  <label>Purchase Order Required</label>
+                  <select class="select-input">
+                    <option selected>Yes</option>
+                    <option>No</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button class="brand-btn">Save Business Details</button>
+                <button class="ghost-btn">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-pad">
+              <h2 class="section-title">Account Settings</h2>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label>Account Manager</label>
+                  <input class="text-input" type="text" value="Martin" readonly />
+                </div>
+
+                <div class="field">
+                  <label>Customer Type</label>
+                  <input class="text-input" type="text" value="Business Account" readonly />
+                </div>
+
+                <div class="field">
+                  <label>Payment Terms</label>
+                  <select class="select-input">
+                    <option selected>30 Days EOM</option>
+                    <option>Prepaid</option>
+                    <option>COD</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Credit Limit</label>
+                  <input class="text-input" type="text" value="$10,000" readonly />
+                </div>
+              </div>
+
+              <p class="helper-text">
+                Contact your account manager if you need changes to credit terms, account ownership, or approval settings.
+              </p>
+
+              <div class="actions-row">
+                <button class="brand-btn">Save Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-pad">
+              <h2 class="section-title">Billing Address</h2>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label>Address Line 1</label>
+                  <input class="text-input" type="text" value="24 Industrial Drive" />
+                </div>
+
+                <div class="field">
+                  <label>Address Line 2</label>
+                  <input class="text-input" type="text" value="Unit 3" />
+                </div>
+
+                <div class="field">
+                  <label>Suburb</label>
+                  <input class="text-input" type="text" value="Wetherill Park" />
+                </div>
+
+                <div class="field">
+                  <label>State</label>
+                  <select class="select-input">
+                    <option>NSW</option>
+                    <option>VIC</option>
+                    <option>QLD</option>
+                    <option>WA</option>
+                    <option>SA</option>
+                    <option>TAS</option>
+                    <option>ACT</option>
+                    <option>NT</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Postcode</label>
+                  <input class="text-input" type="text" value="2164" />
+                </div>
+
+                <div class="field">
+                  <label>Country</label>
+                  <input class="text-input" type="text" value="Australia" />
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button class="brand-btn">Save Billing Address</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-pad">
+              <h2 class="section-title">Default Delivery Address</h2>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label>Address Line 1</label>
+                  <input class="text-input" type="text" value="18 Warehouse Road" />
+                </div>
+
+                <div class="field">
+                  <label>Address Line 2</label>
+                  <input class="text-input" type="text" value="Dock 2" />
+                </div>
+
+                <div class="field">
+                  <label>Suburb</label>
+                  <input class="text-input" type="text" value="Smithfield" />
+                </div>
+
+                <div class="field">
+                  <label>State</label>
+                  <select class="select-input">
+                    <option selected>NSW</option>
+                    <option>VIC</option>
+                    <option>QLD</option>
+                    <option>WA</option>
+                    <option>SA</option>
+                    <option>TAS</option>
+                    <option>ACT</option>
+                    <option>NT</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>Postcode</label>
+                  <input class="text-input" type="text" value="2164" />
+                </div>
+
+                <div class="field">
+                  <label>Country</label>
+                  <input class="text-input" type="text" value="Australia" />
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button class="brand-btn">Save Delivery Address</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-pad">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px;">
+              <h2 class="section-title" style="margin:0;">Additional Delivery Locations</h2>
+              <button class="brand-btn">Add New Address</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Location Name</th>
+                    <th>Address</th>
+                    <th>Contact</th>
+                    <th>Phone</th>
+                    <th>Default</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sydney Warehouse</td>
+                    <td>18 Warehouse Road, Smithfield NSW 2164</td>
+                    <td>Tony Smith</td>
+                    <td>1300 000 000</td>
+                    <td><span class="status-badge status-success">Default</span></td>
+                    <td>
+                      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="ghost-btn">Edit</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Melbourne Depot</td>
+                    <td>12 Logistics Avenue, Truganina VIC 3029</td>
+                    <td>Sarah Brown</td>
+                    <td>1300 111 111</td>
+                    <td><span class="status-badge status-pending">Secondary</span></td>
+                    <td>
+                      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="ghost-btn">Edit</button>
+                        <button class="mini-btn">Set Default</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Brisbane Site Office</td>
+                    <td>8 Project Street, Wacol QLD 4076</td>
+                    <td>David Lee</td>
+                    <td>1300 222 222</td>
+                    <td><span class="status-badge status-pending">Secondary</span></td>
+                    <td>
+                      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="ghost-btn">Edit</button>
+                        <button class="mini-btn">Set Default</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-pad">
+            <h2 class="section-title">Internal Purchasing Settings</h2>
+
+            <div class="field-grid">
+              <div class="field">
+                <label>Default Cost Centre</label>
+                <input class="text-input" type="text" value="Operations" />
+              </div>
+
+              <div class="field">
+                <label>Default Site Reference</label>
+                <input class="text-input" type="text" value="Sydney Warehouse" />
+              </div>
+
+              <div class="field">
+                <label>Order Approval Required</label>
+                <select class="select-input">
+                  <option selected>Yes</option>
+                  <option>No</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Accounts Payable Email</label>
+                <input class="text-input" type="email" value="ap@tonysafety.com.au" />
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button class="brand-btn">Save Purchasing Settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
